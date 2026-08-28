@@ -1,8 +1,5 @@
 {
-  "name": "poemario-vivo",
+  "name": "poemario-vivo-backend",
   "main": "src/server.ts",
-  "compatibilityDate": "2024-01-01",
-  "build": {
-    "command": ""
-  }
+  "compatibilityDate": "2024-01-01"
 }

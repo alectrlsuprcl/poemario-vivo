@@ -535,11 +535,12 @@
 
 import PartySocket from "https://esm.sh/partysocket@1.0.3";
 
-// ⚠️  Cambia esto después de hacer `npx partykit deploy`:
-//     "poemario-vivo-production.up.railway.app"
+// Host del servidor PartyKit (Cloudflare Workers).
+// Local: `npx partykit dev` → localhost:1999
+// Producción: `npx partykit deploy` → <name>.<usuario>.partykit.dev
 const PARTYKIT_HOST = location.hostname === "localhost" || location.hostname === "127.0.0.1"
   ? "localhost:1999"
-  : "poemario-vivo-production.up.railway.app";
+  : "poemario-vivo-backend.alectrlsuprcl.partykit.dev";
 
 const ROOM   = "poemario-vivo-principal";
 const COLORS = ["c0","c1","c2","c3","c4","c5"];
