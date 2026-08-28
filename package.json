@@ -4,7 +4,6 @@
   "private": true,
   "scripts": {
     "dev": "partykit dev",
-    "start": "partykit dev",
     "deploy": "partykit deploy"
   },
   "dependencies": {

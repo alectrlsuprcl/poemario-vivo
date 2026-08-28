@@ -44,7 +44,7 @@ poemario-vivo/
 ├── index.html          ← frontend (el poemario)
 ├── src/
 │   └── server.ts       ← servidor PartyKit (persistencia + tiempo real)
-├── partykit.json       ← configuración del servidor
+├── partykit.json       ← configuración del servidor PartyKit Cloud
 ├── package.json        ← dependencias
 └── .gitignore
 ```
@@ -116,8 +116,8 @@ npx partykit deploy
 Al terminar, verás algo así:
 
 ```
-✓ Deployed poemario-vivo to:
-  https://poemario-vivo.TU_USUARIO.partykit.dev
+✓ Deployed poemario-vivo-backend to:
+  https://poemario-vivo-backend.TU_USUARIO.partykit.dev
 ```
 
 Guarda esa URL — la necesitas en el siguiente paso.
@@ -133,13 +133,13 @@ Abre `index.html` en VS Code. Busca esta línea (está en el `<script>`):
 ```javascript
 const PARTYKIT_HOST = location.hostname === "localhost" || location.hostname === "127.0.0.1"
   ? "localhost:1999"
-  : "TU_USUARIO-poemario-vivo.TU_USUARIO.partykit.dev";
+  : "poemario-vivo-backend.TU_USUARIO.partykit.dev";
 ```
 
-Reemplaza `TU_USUARIO` con tu nombre de usuario de PartyKit. Ejemplo:
+Reemplaza `TU_USUARIO` con tu usuario de GitHub / PartyKit. Ejemplo:
 
 ```javascript
-  : "alexander-poemario-vivo.alexander.partykit.dev";
+  : "poemario-vivo-backend.alectrlsuprcl.partykit.dev";
 ```
 
 Guarda el archivo (`Ctrl+S`).
@@ -251,19 +251,24 @@ por ejemplo `"poemario-vivo-v2"`.
 Si tienes un dominio (.cl, .com, etc.) puedes conectarlo en Netlify:
 `Site configuration → Domain management → Add custom domain`
 
-### CORS (si ves errores de conexión)
+### configuración de PartyKit (`partykit.json`)
 
-Agrega esto a `partykit.json` si el browser bloquea la conexión:
+El backend vive en PartyKit Cloud (Cloudflare Workers, plan gratuito). El archivo `partykit.json` en la raíz debe verse así:
 
 ```json
 {
-  "name": "poemario-vivo",
+  "name": "poemario-vivo-backend",
   "main": "src/server.ts",
-  "compatibilityDate": "2024-01-01",
-  "parties": {
-    "main": { "origin": "*" }
-  }
+  "compatibilityDate": "2024-01-01"
 }
+```
+
+PartyKit acepta conexiones WebSocket desde cualquier origen por defecto: el frontend en Netlify puede hablar con `*.partykit.dev` sin CORS extra.
+
+Si en el futuro quieres desplegar sobre tu propia cuenta de Cloudflare (Workers Free Tier) en lugar de PartyKit Cloud:
+
+```bash
+CLOUDFLARE_ACCOUNT_ID=<id> CLOUDFLARE_API_TOKEN=<token> npx partykit deploy --domain partykit.tudominio.com
 ```
 
 ---
